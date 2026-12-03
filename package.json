@@ -14,17 +14,24 @@
     "lint": "oxlint",
     "format": "prettier --write \"**/*.{ts}\"",
     "typecheck": "tsc --noEmit",
-    "prepare": "effect-tsgo patch --oxlint"
+    "prepare": "effect-tsgo patch --oxlint",
+    "db:migrate": "kysely migrate latest",
+    "db:rollback": "kysely migrate rollback --all",
+    "db:reset": "kysely migrate rollback --all && kysely migrate latest",
+    "db:seed": "kysely migrate rollback --all && kysely migrate latest && kysely seed run"
   },
   "dependencies": {
     "@effect/platform-bun": "4.1.7",
     "discord.js": "^14.28.1",
-    "effect": "^4.1.7"
+    "effect": "^4.1.7",
+    "kysely": "^0.29.9",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@effect/tsgo": "0.74.1",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "kysely-ctl": "^0.22.0",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "^3.10.1",
